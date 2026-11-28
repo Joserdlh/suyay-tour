@@ -23,7 +23,7 @@ const TOURS = {
     nombre: { es: "City Tour Lima Premium", en: "City Tour Lima Premium", pt: "City Tour Lima Premium" }
   },
   Gastronomico: {
-    hora: "09:00 AM",
+    hora: "08:45 AM",
     nombre: { es: "Tour Gastronómico", en: "Gastronomic Tour", pt: "Tour Gastronômico" }
   },
   ExperienciaNocturna: {
