@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Libro de Reclamaciones | Suyay Tours</title>
-<meta name="description" content="Libro de Reclamaciones virtual de Suyay Tours E.I.R.L. – RUC 20609251639.">
+<meta name="description" content="Libro de Reclamaciones virtual de Suyay Tours E.I.R.L. – RUC 20609251639. Registra tu reclamo o queja en línea.">
 <style>
   :root { --dark:#0E0E0E; --green:#E8520A; --bright:#E8520A; --light:#F6F5EF; --text:#1C1E1A; --muted:#4A5048; }
   * { box-sizing:border-box; }
@@ -14,18 +14,62 @@
   header p { margin:6px 0 0; color:var(--bright); font-weight:bold; letter-spacing:.08em; font-size:13px; text-transform:uppercase; }
   nav.lang { text-align:center; padding:14px 14px 0; }
   nav.lang a { color:var(--green); font-weight:bold; margin:0 10px; text-decoration:none; }
+  nav.lang a.activo { text-decoration:underline; }
   main { max-width:820px; margin:0 auto; padding:32px 20px 48px; }
   .card { background:#fff; border:2px solid #DDE3D6; border-radius:16px; padding:28px; margin-bottom:24px; }
   .card h2 { margin:0 0 12px; font-size:22px; display:flex; align-items:center; gap:10px; }
+  .card h3 { margin:22px 0 10px; font-size:16px; color:var(--dark); border-bottom:1px solid #E4E1DA; padding-bottom:6px; }
   .card p { margin:0 0 16px; color:var(--muted); }
-  .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:bold; padding:14px 24px; border-radius:999px; }
+  .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:bold; padding:14px 24px; border-radius:999px; border:none; font-size:15px; cursor:pointer; font-family:inherit; }
   .btn:hover { background:#c44408; }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .btn-sec { background:#fff; color:var(--green); border:2px solid var(--green); }
+  .btn-sec:hover { background:#FFF3EC; }
   .provider { font-size:14px; color:var(--muted); border-top:1px solid #DDE3D6; padding-top:16px; margin-top:8px; }
   .note { font-size:13px; color:var(--muted); }
+  main a:not(.btn):not(.home-btn) { color:var(--green); }
   svg { flex:none; }
   .home-btn { display:inline-block; background:#E8520A; color:#fff !important; text-decoration:none; font-weight:bold; font-size:14px; padding:10px 20px; border-radius:999px; }
   .home-btn:hover { background:#c44408; }
   .home-wrap { text-align:center; padding:18px 14px 0; }
+  .proveedor-box { background:#F6F5EF; border-radius:10px; padding:12px 16px; font-size:14px; color:var(--text); margin-bottom:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+  .full { grid-column:1 / -1; }
+  label.campo { display:block; font-size:13px; font-weight:bold; color:var(--dark); margin-bottom:5px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { width:100%; padding:10px 12px; border:1.5px solid #D6D3CC; border-radius:8px; font-size:15px; font-family:inherit; background:#fff; color:var(--text); }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--green); }
+  textarea { min-height:110px; resize:vertical; }
+  .doc { display:flex; gap:8px; }
+  .doc select { width:42%; }
+  .opciones { display:flex; flex-direction:column; gap:10px; }
+  .opcion { display:flex; gap:10px; align-items:flex-start; border:1.5px solid #D6D3CC; border-radius:10px; padding:10px 12px; cursor:pointer; font-size:14px; color:var(--muted); }
+  .opcion strong { color:var(--dark); }
+  .opcion input { margin-top:3px; accent-color:var(--green); }
+  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--muted); cursor:pointer; }
+  .check input { width:18px; height:18px; margin-top:2px; flex:none; accent-color:var(--green); }
+  .oculto { display:none !important; }
+  .trampa { position:absolute; left:-9999px; }
+  .msg-error { background:#FDECEA; color:#A12B1E; border-radius:8px; padding:10px 14px; font-size:14px; margin:14px 0 0; }
+  .copia-tabla { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 16px; }
+  .copia-tabla td { padding:7px 10px; border-bottom:1px solid #EEE; vertical-align:top; color:var(--muted); }
+  .copia-tabla td:first-child { font-weight:bold; color:var(--dark); width:38%; }
+  .numero { font-size:20px; color:var(--green); font-weight:bold; }
+  .acciones { display:flex; gap:12px; flex-wrap:wrap; }
+  .footer-esnna { display:flex; align-items:center; gap:18px; border:1px dashed #E8520A; border-radius:10px; padding:14px 18px; margin:0 0 24px; background:#fff; }
+  .footer-esnna-afiche { flex:none; width:160px; }
+  .footer-esnna-afiche a { display:block; }
+  .footer-esnna-afiche img { width:100%; height:auto; display:block; }
+  .footer-esnna p { margin:0; font-size:13px; color:var(--muted); }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns:1fr; }
+    .footer-esnna { flex-direction:column; text-align:center; }
+    header h1 { font-size:22px; }
+  }
+  @media print {
+    header, nav.lang, .home-wrap, #intro, #formulario, #alternativa, .footer-esnna, .acciones, .provider { display:none !important; }
+    body { background:#fff; }
+    .card { border:none; padding:0; }
+  }
 </style>
 </head>
 <body>
@@ -34,38 +78,294 @@
   <p>Suyay Tours · Wake Up in Peru</p>
 </header>
 <div class="home-wrap"><a class="home-btn" href="/index.html">← Volver al inicio · Home · Início</a></div>
-<nav class="lang"><a href="#es">Español</a> | <a href="#en">English</a> | <a href="#pt">Português</a></nav>
+<nav class="lang"><a href="#es" data-lang="es">Español</a> | <a href="#en" data-lang="en">English</a> | <a href="#pt" data-lang="pt">Português</a></nav>
 <main>
-  <section class="card" id="es" lang="es">
+
+  <!-- INTRODUCCIÓN -->
+  <section class="card" id="intro">
     <h2>
       <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8520A" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1H6zm2 3h6v2H8V8zm0 4h6v2H8v-2zM20 6h1v16H8v-1h12V6z"/></svg>
-      Libro de Reclamaciones
+      <span data-t="titulo">Libro de Reclamaciones</span>
     </h2>
-    <p>Si deseas presentar un reclamo o una queja, descarga y completa la Hoja de Reclamación y envíala a <a href="mailto:suyaytour@gmail.com">suyaytour@gmail.com</a>. Te responderemos en un plazo máximo de 15 días hábiles.</p>
-    <a class="btn" href="/img/Hoja_de_Reclamacion_Suyay_Tours.pdf" target="_blank" rel="noopener">Descargar Hoja de Reclamación</a>
-    <p class="note" style="margin-top:16px">Reclamo: disconformidad relacionada con los servicios. Queja: disconformidad no relacionada con los servicios, o malestar respecto a la atención al público. La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    <p data-t="intro">Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual. Completa el formulario y recibirás una copia de tu hoja en tu correo. Te responderemos en un plazo máximo de 15 días hábiles.</p>
+    <div class="proveedor-box"><strong>Suyay Tours E.I.R.L.</strong> · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú</div>
   </section>
 
-  <section class="card" id="en" lang="en">
-    <h2>
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8520A" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1H6zm2 3h6v2H8V8zm0 4h6v2H8v-2zM20 6h1v16H8v-1h12V6z"/></svg>
-      Complaints Book
-    </h2>
-    <p>To file a complaint, download and complete the Complaint Form and send it to <a href="mailto:suyaytour@gmail.com">suyaytour@gmail.com</a>. We will reply within 15 business days.</p>
-    <a class="btn" href="/img/Hoja_de_Reclamacion_Suyay_Tours.pdf" target="_blank" rel="noopener">Download Complaint Form</a>
+  <!-- FORMULARIO -->
+  <section class="card" id="formulario">
+    <form id="form-reclamo" novalidate>
+      <p class="note"><span data-t="fecha">Fecha</span>: <strong id="fecha-hoy"></strong> · <span data-t="obligatorios">Los campos con * son obligatorios.</span></p>
+
+      <h3 data-t="sec1">1. Identificación del consumidor reclamante</h3>
+      <div class="grid">
+        <div class="full"><label class="campo" for="nombre" data-t="nombre">Nombre y apellidos *</label><input type="text" id="nombre" autocomplete="name" required></div>
+        <div class="full"><label class="campo" for="numeroDocumento" data-t="documento">Documento de identidad *</label>
+          <div class="doc">
+            <select id="tipoDocumento">
+              <option value="DNI">DNI</option>
+              <option value="CE" data-t="ce">Carné de extranjería</option>
+              <option value="Pasaporte" data-t="pasaporte">Pasaporte</option>
+            </select>
+            <input type="text" id="numeroDocumento" required>
+          </div>
+        </div>
+        <div class="full"><label class="campo" for="domicilio" data-t="domicilio">Domicilio *</label><input type="text" id="domicilio" autocomplete="street-address" required></div>
+        <div><label class="campo" for="telefono" data-t="telefono">Teléfono *</label><input type="tel" id="telefono" autocomplete="tel" required></div>
+        <div><label class="campo" for="correo" data-t="correo">Correo electrónico *</label><input type="email" id="correo" autocomplete="email" required></div>
+        <div class="full"><label class="check"><input type="checkbox" id="menor"> <span data-t="menor">Soy menor de edad</span></label></div>
+        <div class="full oculto" id="bloque-apoderado"><label class="campo" for="apoderado" data-t="apoderado">Nombre del padre, madre o apoderado *</label><input type="text" id="apoderado"></div>
+      </div>
+
+      <h3 data-t="sec2">2. Identificación del bien contratado</h3>
+      <div class="grid">
+        <div><label class="campo" for="bien" data-t="bien">Producto o servicio *</label>
+          <select id="bien"><option value="servicio" data-t="servicio">Servicio</option><option value="producto" data-t="producto">Producto</option></select>
+        </div>
+        <div><label class="campo" for="monto" data-t="monto">Monto reclamado (opcional)</label>
+          <div class="doc"><select id="moneda"><option value="USD">USD</option><option value="PEN">S/</option></select><input type="number" id="monto" min="0" step="0.01"></div>
+        </div>
+        <div class="full"><label class="campo" for="descripcion" data-t="descripcion">Descripción del servicio contratado (tour o traslado, fecha) *</label><input type="text" id="descripcion" required></div>
+      </div>
+
+      <h3 data-t="sec3">3. Detalle de la reclamación y pedido del consumidor</h3>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="tipo" value="reclamo" checked> <span><strong data-t="reclamo">Reclamo</strong>: <span data-t="reclamoDef">disconformidad relacionada con los productos o servicios.</span></span></label>
+        <label class="opcion"><input type="radio" name="tipo" value="queja"> <span><strong data-t="queja">Queja</strong>: <span data-t="quejaDef">disconformidad no relacionada con los productos o servicios, o malestar o descontento respecto a la atención al público.</span></span></label>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="full"><label class="campo" for="detalle" data-t="detalle">Detalle *</label><textarea id="detalle" required></textarea></div>
+        <div class="full"><label class="campo" for="pedido" data-t="pedido">Pedido *</label><textarea id="pedido" required></textarea></div>
+      </div>
+
+      <input type="text" id="sitio_web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div style="margin:20px 0 18px">
+        <label class="check"><input type="checkbox" id="aceptaPrivacidad"> <span><span data-t="acepto">He leído y acepto la</span> <a id="link-privacidad" href="/MINCETUR/politica-de-privacidad.html#es" target="_blank" rel="noopener" data-t="privacidad">Política de privacidad</a> *</span></label>
+      </div>
+
+      <button type="submit" class="btn" id="btn-enviar" data-t="enviar">Enviar hoja de reclamación</button>
+      <div class="msg-error oculto" id="msg-error"></div>
+      <p class="note" style="margin-top:16px" data-t="indecopi">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    </form>
   </section>
 
-  <section class="card" id="pt" lang="pt">
-    <h2>
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8520A" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1H6zm2 3h6v2H8V8zm0 4h6v2H8v-2zM20 6h1v16H8v-1h12V6z"/></svg>
-      Livro de Reclamações
-    </h2>
-    <p>Para registrar uma reclamação ou queixa, baixe e preencha a Folha de Reclamação (formulário oficial em espanhol) e envie para <a href="mailto:suyaytour@gmail.com">suyaytour@gmail.com</a>. Responderemos em até 15 dias úteis.</p>
-    <a class="btn" href="/img/Hoja_de_Reclamacion_Suyay_Tours.pdf" target="_blank" rel="noopener">Baixar Folha de Reclamação</a>
+  <!-- COPIA (aparece al enviar) -->
+  <section class="card oculto" id="copia">
+    <h2 data-t="copiaTitulo">Tu hoja de reclamación fue registrada</h2>
+    <p><span data-t="copiaNumero">Número de hoja</span>: <span class="numero" id="copia-numero"></span></p>
+    <p data-t="copiaTexto">Te enviamos una copia a tu correo. Te responderemos en un plazo máximo de 15 días hábiles. Puedes imprimir esta copia.</p>
+    <table class="copia-tabla" id="copia-tabla"></table>
+    <div class="acciones">
+      <button type="button" class="btn" onclick="window.print()" data-t="imprimir">Imprimir copia</button>
+      <a class="btn btn-sec" href="/index.html" data-t="volver">Volver al inicio</a>
+    </div>
   </section>
+
+  <!-- ALTERNATIVA PDF -->
+  <section class="card" id="alternativa">
+    <p data-t="alternativa">También puedes descargar la Hoja de Reclamación en PDF, completarla y enviarla a <a href="mailto:suyaytour@gmail.com">suyaytour@gmail.com</a>.</p>
+    <a class="btn btn-sec" href="/img/Hoja_de_Reclamacion_Suyay_Tours.pdf" target="_blank" rel="noopener" data-t="descargar">Descargar Hoja de Reclamación</a>
+  </section>
+
+  <div class="footer-esnna">
+    <div class="footer-esnna-afiche">
+      <a href="/img/afiche-esnna-mincetur.jpg" target="_blank" rel="noopener">
+        <img src="/img/afiche-esnna-mincetur-web.jpg" alt="Afiche oficial del MINCETUR contra la explotación sexual de niñas, niños y adolescentes (R.M. 108-2020-MINCETUR)" width="160" loading="lazy">
+      </a>
+    </div>
+    <p data-t="esnna">Suyay Tours rechaza toda forma de explotación sexual de niñas, niños y adolescentes. En el Perú, la explotación sexual de menores de edad y tener relaciones sexuales con menores de edad son delitos sancionados con pena privativa de la libertad. Hemos suscrito el Código de Conducta contra la ESNNA en el Ámbito del Turismo.</p>
+  </div>
 
   <div class="home-wrap" style="padding:0 0 24px"><a class="home-btn" href="/index.html">← Volver al inicio · Home · Início</a></div>
-<p class="provider">Suyay Tours E.I.R.L. · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú · +51 925 585 680 · suyaytour@gmail.com</p>
+  <p class="provider">Suyay Tours E.I.R.L. · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú · +51 925 585 680 · suyaytour@gmail.com</p>
 </main>
+
+<script>
+var TXT = {
+  es: {
+    titulo: "Libro de Reclamaciones",
+    intro: "Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones virtual. Completa el formulario y recibirás una copia de tu hoja en tu correo. Te responderemos en un plazo máximo de 15 días hábiles.",
+    fecha: "Fecha", obligatorios: "Los campos con * son obligatorios.",
+    sec1: "1. Identificación del consumidor reclamante",
+    nombre: "Nombre y apellidos *", documento: "Documento de identidad *", ce: "Carné de extranjería", pasaporte: "Pasaporte",
+    domicilio: "Domicilio *", telefono: "Teléfono *", correo: "Correo electrónico *",
+    menor: "Soy menor de edad", apoderado: "Nombre del padre, madre o apoderado *",
+    sec2: "2. Identificación del bien contratado",
+    bien: "Producto o servicio *", servicio: "Servicio", producto: "Producto",
+    monto: "Monto reclamado (opcional)", descripcion: "Descripción del servicio contratado (tour o traslado, fecha) *",
+    sec3: "3. Detalle de la reclamación y pedido del consumidor",
+    reclamo: "Reclamo", reclamoDef: "disconformidad relacionada con los productos o servicios.",
+    queja: "Queja", quejaDef: "disconformidad no relacionada con los productos o servicios, o malestar o descontento respecto a la atención al público.",
+    detalle: "Detalle *", pedido: "Pedido *",
+    acepto: "He leído y acepto la", privacidad: "Política de privacidad",
+    enviar: "Enviar hoja de reclamación", enviando: "Enviando…",
+    indecopi: "La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.",
+    copiaTitulo: "Tu hoja de reclamación fue registrada", copiaNumero: "Número de hoja",
+    copiaTexto: "Te enviamos una copia a tu correo. Te responderemos en un plazo máximo de 15 días hábiles. Puedes imprimir esta copia.",
+    imprimir: "Imprimir copia", volver: "Volver al inicio",
+    alternativa: "También puedes descargar la Hoja de Reclamación en PDF, completarla y enviarla a <a href=\"mailto:suyaytour@gmail.com\">suyaytour@gmail.com</a>.",
+    descargar: "Descargar Hoja de Reclamación",
+    esnna: "Suyay Tours rechaza toda forma de explotación sexual de niñas, niños y adolescentes. En el Perú, la explotación sexual de menores de edad y tener relaciones sexuales con menores de edad son delitos sancionados con pena privativa de la libertad. Hemos suscrito el Código de Conducta contra la ESNNA en el Ámbito del Turismo.",
+    errCampos: "⚠️ Completa todos los campos obligatorios (*).", errCorreo: "⚠️ Revisa tu correo electrónico.",
+    errPrivacidad: "⚠️ Debes aceptar la Política de privacidad.", errEnvio: "⚠️ No se pudo enviar. Inténtalo de nuevo o escríbenos a suyaytour@gmail.com.",
+    proveedor: "Proveedor", tipo: "Tipo", lblApoderado: "Padre, madre o apoderado", lblMonto: "Monto reclamado", lblDesc: "Descripción", lblBien: "Bien contratado", lblDoc: "Documento", lblFecha: "Fecha"
+  },
+  en: {
+    titulo: "Complaints Book (Libro de Reclamaciones)",
+    intro: "As required by Peru's Consumer Protection and Defense Code, we have an online Complaints Book. Fill in the form and you will receive a copy by email. We will reply within 15 business days.",
+    fecha: "Date", obligatorios: "Fields marked * are required.",
+    sec1: "1. Customer information",
+    nombre: "Full name *", documento: "ID document *", ce: "Foreigner ID (CE)", pasaporte: "Passport",
+    domicilio: "Address *", telefono: "Phone *", correo: "Email *",
+    menor: "I am under 18", apoderado: "Name of parent or guardian *",
+    sec2: "2. Item contracted",
+    bien: "Product or service *", servicio: "Service", producto: "Product",
+    monto: "Amount claimed (optional)", descripcion: "Description of the service booked (tour or transfer, date) *",
+    sec3: "3. Complaint details and customer's request",
+    reclamo: "Claim (Reclamo)", reclamoDef: "dissatisfaction related to the products or services.",
+    queja: "Complaint (Queja)", quejaDef: "dissatisfaction not related to the products or services, or discontent with customer service.",
+    detalle: "Details *", pedido: "Your request *",
+    acepto: "I have read and accept the", privacidad: "Privacy Policy",
+    enviar: "Submit complaint form", enviando: "Sending…",
+    indecopi: "Filing a complaint does not prevent you from using other means of dispute resolution, nor is it a prerequisite for filing a complaint with INDECOPI.",
+    copiaTitulo: "Your complaint form has been registered", copiaNumero: "Form number",
+    copiaTexto: "We have sent a copy to your email. We will reply within 15 business days. You can print this copy.",
+    imprimir: "Print copy", volver: "Back to home",
+    alternativa: "You can also download the Complaint Form as a PDF (in Spanish), fill it in and send it to <a href=\"mailto:suyaytour@gmail.com\">suyaytour@gmail.com</a>.",
+    descargar: "Download Complaint Form",
+    esnna: "Suyay Tours rejects all forms of sexual exploitation of children and adolescents. In Peru, the sexual exploitation of minors and having sexual relations with minors are crimes punishable by imprisonment. We have signed the Code of Conduct against the Sexual Exploitation of Children and Adolescents in Tourism.",
+    errCampos: "⚠️ Please fill in all required fields (*).", errCorreo: "⚠️ Please check your email address.",
+    errPrivacidad: "⚠️ Please accept the Privacy Policy.", errEnvio: "⚠️ It could not be sent. Please try again or email suyaytour@gmail.com.",
+    proveedor: "Provider", tipo: "Type", lblApoderado: "Parent or guardian", lblMonto: "Amount claimed", lblDesc: "Description", lblBien: "Item contracted", lblDoc: "ID document", lblFecha: "Date"
+  },
+  pt: {
+    titulo: "Livro de Reclamações (Libro de Reclamaciones)",
+    intro: "Conforme o Código de Proteção e Defesa do Consumidor do Peru, temos um Livro de Reclamações virtual. Preencha o formulário e você receberá uma cópia por e-mail. Responderemos em até 15 dias úteis.",
+    fecha: "Data", obligatorios: "Os campos com * são obrigatórios.",
+    sec1: "1. Identificação do consumidor",
+    nombre: "Nome completo *", documento: "Documento de identidade *", ce: "Carteira de estrangeiro (CE)", pasaporte: "Passaporte",
+    domicilio: "Endereço *", telefono: "Telefone *", correo: "E-mail *",
+    menor: "Sou menor de idade", apoderado: "Nome do pai, mãe ou responsável *",
+    sec2: "2. Bem contratado",
+    bien: "Produto ou serviço *", servicio: "Serviço", producto: "Produto",
+    monto: "Valor reclamado (opcional)", descripcion: "Descrição do serviço contratado (passeio ou transfer, data) *",
+    sec3: "3. Detalhe da reclamação e pedido do consumidor",
+    reclamo: "Reclamação (Reclamo)", reclamoDef: "insatisfação relacionada aos produtos ou serviços.",
+    queja: "Queixa (Queja)", quejaDef: "insatisfação não relacionada aos produtos ou serviços, ou descontentamento com o atendimento ao público.",
+    detalle: "Detalhe *", pedido: "Pedido *",
+    acepto: "Li e aceito a", privacidad: "Política de privacidade",
+    enviar: "Enviar folha de reclamação", enviando: "Enviando…",
+    indecopi: "A apresentação da reclamação não impede o uso de outras vias de solução de controvérsias nem é requisito prévio para apresentar uma denúncia ao INDECOPI.",
+    copiaTitulo: "Sua folha de reclamação foi registrada", copiaNumero: "Número da folha",
+    copiaTexto: "Enviamos uma cópia para o seu e-mail. Responderemos em até 15 dias úteis. Você pode imprimir esta cópia.",
+    imprimir: "Imprimir cópia", volver: "Voltar ao início",
+    alternativa: "Você também pode baixar a Folha de Reclamação em PDF (em espanhol), preenchê-la e enviá-la para <a href=\"mailto:suyaytour@gmail.com\">suyaytour@gmail.com</a>.",
+    descargar: "Baixar Folha de Reclamação",
+    esnna: "A Suyay Tours rejeita toda forma de exploração sexual de crianças e adolescentes. No Peru, a exploração sexual de menores de idade e manter relações sexuais com menores de idade são crimes punidos com pena de prisão. Assinamos o Código de Conduta contra a ESNNA no Âmbito do Turismo.",
+    errCampos: "⚠️ Preencha todos os campos obrigatórios (*).", errCorreo: "⚠️ Verifique o seu e-mail.",
+    errPrivacidad: "⚠️ Você deve aceitar a Política de privacidade.", errEnvio: "⚠️ Não foi possível enviar. Tente novamente ou escreva para suyaytour@gmail.com.",
+    proveedor: "Fornecedor", tipo: "Tipo", lblApoderado: "Pai, mãe ou responsável", lblMonto: "Valor reclamado", lblDesc: "Descrição", lblBien: "Bem contratado", lblDoc: "Documento", lblFecha: "Data"
+  }
+};
+var LANG = "es";
+var ALT_AFICHE = {
+  es: "Afiche oficial del MINCETUR contra la explotación sexual de niñas, niños y adolescentes (R.M. 108-2020-MINCETUR)",
+  en: "Official MINCETUR poster against the sexual exploitation of children and adolescents",
+  pt: "Cartaz oficial do MINCETUR contra a exploração sexual de crianças e adolescentes"
+};
+
+function aplicarIdioma(lang) {
+  LANG = TXT[lang] ? lang : "es";
+  var t = TXT[LANG];
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-t]").forEach(function (el) {
+    var k = el.getAttribute("data-t");
+    if (t[k] != null) el.innerHTML = t[k];
+  });
+  document.querySelectorAll("nav.lang a").forEach(function (a) { a.classList.toggle("activo", a.getAttribute("data-lang") === LANG); });
+  document.getElementById("link-privacidad").href = "/MINCETUR/politica-de-privacidad.html#" + LANG;
+  document.querySelector(".footer-esnna-afiche img").alt = ALT_AFICHE[LANG];
+  var loc = { es: "es-PE", en: "en-US", pt: "pt-BR" }[LANG];
+  document.getElementById("fecha-hoy").textContent = new Date().toLocaleDateString(loc, { timeZone: "America/Lima", day: "2-digit", month: "long", year: "numeric" });
+}
+
+function idiomaDeHash() { return (location.hash || "#es").replace("#", ""); }
+window.addEventListener("hashchange", function () { aplicarIdioma(idiomaDeHash()); });
+aplicarIdioma(idiomaDeHash());
+
+document.getElementById("menor").addEventListener("change", function () {
+  document.getElementById("bloque-apoderado").classList.toggle("oculto", !this.checked);
+});
+
+function val(id) { return document.getElementById(id).value.trim(); }
+function mostrarError(msg) { var e = document.getElementById("msg-error"); e.textContent = msg; e.classList.remove("oculto"); }
+
+document.getElementById("form-reclamo").addEventListener("submit", async function (ev) {
+  ev.preventDefault();
+  var t = TXT[LANG];
+  document.getElementById("msg-error").classList.add("oculto");
+  var menor = document.getElementById("menor").checked;
+  var datos = {
+    lang: LANG,
+    nombre: val("nombre"), tipoDocumento: val("tipoDocumento"), numeroDocumento: val("numeroDocumento"),
+    domicilio: val("domicilio"), telefono: val("telefono"), correo: val("correo"),
+    menor: menor, apoderado: val("apoderado"),
+    bien: val("bien"), moneda: val("moneda"), monto: val("monto"), descripcion: val("descripcion"),
+    tipo: document.querySelector("input[name=tipo]:checked").value,
+    detalle: val("detalle"), pedido: val("pedido"),
+    aceptaPrivacidad: document.getElementById("aceptaPrivacidad").checked,
+    sitio_web: val("sitio_web")
+  };
+  var req = ["nombre", "numeroDocumento", "domicilio", "telefono", "correo", "descripcion", "detalle", "pedido"];
+  for (var i = 0; i < req.length; i++) { if (!datos[req[i]]) { mostrarError(t.errCampos); document.getElementById(req[i]).focus(); return; } }
+  if (menor && !datos.apoderado) { mostrarError(t.errCampos); document.getElementById("apoderado").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) { mostrarError(t.errCorreo); document.getElementById("correo").focus(); return; }
+  if (!datos.aceptaPrivacidad) { mostrarError(t.errPrivacidad); return; }
+
+  var btn = document.getElementById("btn-enviar");
+  btn.disabled = true; btn.textContent = t.enviando;
+  try {
+    var resp = await fetch("/reclamaciones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
+    var r = await resp.json();
+    if (!r.ok) throw new Error(r.error || "error");
+    mostrarCopia(datos, r);
+  } catch (e) {
+    mostrarError(t.errEnvio);
+    btn.disabled = false; btn.textContent = t.enviar;
+  }
+});
+
+function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+
+function mostrarCopia(d, r) {
+  var t = TXT[LANG];
+  var filas = [
+    [t.copiaNumero, r.numero],
+    [t.lblFecha, r.fecha + " " + r.hora],
+    [t.proveedor, "Suyay Tours E.I.R.L. · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú"],
+    [t.nombre.replace(" *", ""), d.nombre],
+    [t.lblDoc, d.tipoDocumento + " " + d.numeroDocumento],
+    [t.domicilio.replace(" *", ""), d.domicilio],
+    [t.telefono.replace(" *", ""), d.telefono],
+    [t.correo.replace(" *", ""), d.correo],
+    d.menor ? [t.lblApoderado, d.apoderado] : null,
+    [t.lblBien, d.bien === "producto" ? t.producto : t.servicio],
+    d.monto ? [t.lblMonto, (d.moneda === "PEN" ? "S/ " : "USD ") + d.monto] : null,
+    [t.lblDesc, d.descripcion],
+    [t.tipo, d.tipo === "queja" ? t.queja : t.reclamo],
+    [t.detalle.replace(" *", ""), d.detalle],
+    [t.pedido.replace(" *", ""), d.pedido]
+  ].filter(Boolean);
+  document.getElementById("copia-tabla").innerHTML = filas.map(function (f) {
+    return "<tr><td>" + esc(f[0]) + "</td><td>" + esc(f[1]).replace(/\n/g, "<br>") + "</td></tr>";
+  }).join("");
+  document.getElementById("copia-numero").textContent = r.numero;
+  document.getElementById("intro").classList.add("oculto");
+  document.getElementById("formulario").classList.add("oculto");
+  document.getElementById("alternativa").classList.add("oculto");
+  document.getElementById("copia").classList.remove("oculto");
+  window.scrollTo(0, 0);
+}
+</script>
 </body>
 </html>
