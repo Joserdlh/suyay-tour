@@ -19,20 +19,20 @@
 
 const TOURS = {
   CityTourLima: {
-    hora: "08:15 AM",
-    nombre: { es: "City Tour Lima Premium", en: "City Tour Lima Premium", pt: "City Tour Lima Premium" }
+    hora: "08:30 AM",
+    nombre: { es: "City Tour Lima Premium", en: "Lima Premium City Tour", pt: "City Tour Lima Premium" }
   },
   Gastronomico: {
-    hora: "08:45 AM",
-    nombre: { es: "Tour Gastronómico", en: "Gastronomic Tour", pt: "Tour Gastronômico" }
+    hora: "09:30 AM",
+    nombre: { es: "Sabores del Perú", en: "Flavors of Peru", pt: "Sabores do Peru" }
   },
   ExperienciaNocturna: {
-    hora: "02:45 PM",
-    nombre: { es: "Lima Nocturna Premium", en: "Lima By Night Premium", pt: "Lima Noturna Premium" }
+    hora: "03:30 PM",
+    nombre: { es: "Lima Nocturna", en: "Lima by Night", pt: "Lima à Noite" }
   },
   Traslados: {
     hora: "Según vuelo / hotel",
-    nombre: { es: "Traslados Privados Premium", en: "Private Premium Transfers", pt: "Traslados Privados Premium" }
+    nombre: { es: "Traslados privados aeropuerto de Lima", en: "Private Lima Airport Transfers", pt: "Transfers privativos aeroporto de Lima" }
   }
 };
 
@@ -125,11 +125,11 @@ async function enviarCorreoReserva(env, data) {
     data.tipo ? ["Tipo de traslado", data.tipo] : null,
     ["Fecha", data.fecha],
     ["Personas (total)", String(data.personas)],
-    data.adultos   ? ["Adultos (12-99 años)", String(data.adultos)]   : null,
+    data.adultos   ? ["Personas (desde 4 años)", String(data.adultos)]   : null,
     data.joven811  ? ["Jóvenes (8-11 años)", String(data.joven811)]   : null,
     data.joven47   ? ["Niños (4-7 años)", String(data.joven47)]       : null,
     data.bebes     ? ["Bebés (0-3 años)", String(data.bebes)]         : null,
-    data.precioTotal ? ["Precio total", "$" + data.precioTotal] : null,
+    data.precioTotal ? ["Precio total", "US$ " + data.precioTotal] : null,
     ["Método de pago", data.metodoPago || "No especificado"],
     ["Nombre", data.nombre],
     ["Correo", data.correo],
@@ -191,7 +191,7 @@ async function enviarCorreoCliente(env, data) {
     [t.labelFecha, data.fecha],
     [t.labelHora, data.horaInicio],
     [t.labelPersonas, String(data.personas)],
-    data.precioTotal ? [t.labelPrecio, "$" + data.precioTotal] : null,
+    data.precioTotal ? [t.labelPrecio, "US$ " + data.precioTotal] : null,
     [t.labelPago, data.metodoPago || "—"],
     [t.labelCodigo, data.codigo]
   ].filter(Boolean);

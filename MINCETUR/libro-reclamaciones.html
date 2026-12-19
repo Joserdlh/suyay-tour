@@ -70,6 +70,10 @@
     body { background:#fff; }
     .card { border:none; padding:0; }
   }
+  .operador-box { text-align:center; margin:0 0 24px; }
+  .operador-box img { width:300px; max-width:100%; height:auto; display:block; margin:0 auto 10px; }
+  .operador-box p { margin:0 0 8px; font-size:13px; color:var(--muted); }
+  .operador-box a { color:#E8520A; }
 </style>
 </head>
 <body>
@@ -77,7 +81,7 @@
   <h1>Libro de Reclamaciones · Complaints Book · Livro de Reclamações</h1>
   <p>Suyay Tours · Wake Up in Peru</p>
 </header>
-<div class="home-wrap"><a class="home-btn" href="/index.html">← Volver al inicio · Home · Início</a></div>
+<div class="home-wrap"><a class="home-btn" href="/">← Volver al inicio · Home · Início</a></div>
 <nav class="lang"><a href="#es" data-lang="es">Español</a> | <a href="#en" data-lang="en">English</a> | <a href="#pt" data-lang="pt">Português</a></nav>
 <main>
 
@@ -140,7 +144,7 @@
       <input type="text" id="sitio_web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div style="margin:20px 0 18px">
-        <label class="check"><input type="checkbox" id="aceptaPrivacidad"> <span><span data-t="acepto">He leído y acepto la</span> <a id="link-privacidad" href="/MINCETUR/politica-de-privacidad.html#es" target="_blank" rel="noopener" data-t="privacidad">Política de privacidad</a> *</span></label>
+        <label class="check"><input type="checkbox" id="aceptaPrivacidad"> <span><span data-t="acepto">He leído y acepto la</span> <a id="link-privacidad" href="/MINCETUR/politica-de-privacidad#es" target="_blank" rel="noopener" data-t="privacidad">Política de privacidad</a> *</span></label>
       </div>
 
       <button type="submit" class="btn" id="btn-enviar" data-t="enviar">Enviar hoja de reclamación</button>
@@ -157,7 +161,7 @@
     <table class="copia-tabla" id="copia-tabla"></table>
     <div class="acciones">
       <button type="button" class="btn" onclick="window.print()" data-t="imprimir">Imprimir copia</button>
-      <a class="btn btn-sec" href="/index.html" data-t="volver">Volver al inicio</a>
+      <a class="btn btn-sec" href="/" data-t="volver">Volver al inicio</a>
     </div>
   </section>
 
@@ -176,7 +180,13 @@
     <p data-t="esnna">Suyay Tours rechaza toda forma de explotación sexual de niñas, niños y adolescentes. En el Perú, la explotación sexual de menores de edad y tener relaciones sexuales con menores de edad son delitos sancionados con pena privativa de la libertad. Hemos suscrito el Código de Conducta contra la ESNNA en el Ámbito del Turismo.</p>
   </div>
 
-  <div class="home-wrap" style="padding:0 0 24px"><a class="home-btn" href="/index.html">← Volver al inicio · Home · Início</a></div>
+  <div class="operador-box">
+  <img src="/img/distintivo-agencia-viajes-registrada.png" alt="Distintivo oficial del MINCETUR: Agencia de Viajes y Turismo Registrada" width="300" height="128" loading="lazy">
+  <p><a href="/MINCETUR/constancia-operador-turismo-D000495-2026.pdf" target="_blank" rel="noopener" lang="es">Operador de Turismo inscrito – Constancia N.° D000495-2026-MML-GDE-ST</a><br><a href="/MINCETUR/constancia-operador-turismo-D000495-2026.pdf" target="_blank" rel="noopener" lang="en">Registered Tour Operator (Operador de Turismo) – Certificate No. D000495-2026-MML-GDE-ST</a><br><a href="/MINCETUR/constancia-operador-turismo-D000495-2026.pdf" target="_blank" rel="noopener" lang="pt">Operadora de Turismo registrada (Operador de Turismo) – Constância N.º D000495-2026-MML-GDE-ST</a></p>
+  <p><a href="/agencias">Para agencias de viaje</a> · <a href="/en/agencies">For travel advisors &amp; agencies</a> · <a href="/pt/agencias">Para agências de viagem</a></p>
+</div>
+
+<div class="home-wrap" style="padding:0 0 24px"><a class="home-btn" href="/">← Volver al inicio · Home · Início</a></div>
   <p class="provider">Suyay Tours E.I.R.L. · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú · +51 925 585 680 · suyaytour@gmail.com</p>
 </main>
 
@@ -283,7 +293,7 @@ function aplicarIdioma(lang) {
     if (t[k] != null) el.innerHTML = t[k];
   });
   document.querySelectorAll("nav.lang a").forEach(function (a) { a.classList.toggle("activo", a.getAttribute("data-lang") === LANG); });
-  document.getElementById("link-privacidad").href = "/MINCETUR/politica-de-privacidad.html#" + LANG;
+  document.getElementById("link-privacidad").href = "/MINCETUR/politica-de-privacidad#" + LANG;
   document.querySelector(".footer-esnna-afiche img").alt = ALT_AFICHE[LANG];
   var loc = { es: "es-PE", en: "en-US", pt: "pt-BR" }[LANG];
   document.getElementById("fecha-hoy").textContent = new Date().toLocaleDateString(loc, { timeZone: "America/Lima", day: "2-digit", month: "long", year: "numeric" });

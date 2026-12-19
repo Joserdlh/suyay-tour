@@ -7,17 +7,17 @@
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Joserdlh/suyay-tour/main/A_digital_illustration_features_an_alpaca_with_lig.png">
   <title>Mejores tours en Lima: city tour, gastronómico y nocturno | Suyay Tour</title>
   <meta name="description" content="Los mejores tours privados en Lima: city tour por el centro histórico y Barranco, tour gastronómico en Cieneguilla, Lima de noche y traslados del aeropuerto.">
-  <link rel="canonical" href="https://www.suyaytour.com/tours.html">
-  <link rel="alternate" hreflang="es" href="https://www.suyaytour.com/tours.html">
-  <link rel="alternate" hreflang="en" href="https://www.suyaytour.com/en/tours.html">
-  <link rel="alternate" hreflang="pt" href="https://www.suyaytour.com/pt/tours.html">
-  <link rel="alternate" hreflang="x-default" href="https://www.suyaytour.com/tours.html">
+  <link rel="canonical" href="https://www.suyaytour.com/tours">
+  <link rel="alternate" hreflang="es" href="https://www.suyaytour.com/tours">
+  <link rel="alternate" hreflang="en" href="https://www.suyaytour.com/en/tours">
+  <link rel="alternate" hreflang="pt" href="https://www.suyaytour.com/pt/tours">
+  <link rel="alternate" hreflang="x-default" href="https://www.suyaytour.com/tours">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Suyay Tour">
   <meta property="og:locale" content="es_PE">
   <meta property="og:title" content="Mejores tours en Lima: city tour, gastronómico y nocturno | Suyay Tour">
   <meta property="og:description" content="Los mejores tours privados en Lima: city tour por el centro histórico y Barranco, tour gastronómico en Cieneguilla, Lima de noche y traslados del aeropuerto.">
-  <meta property="og:url" content="https://www.suyaytour.com/tours.html">
+  <meta property="og:url" content="https://www.suyaytour.com/tours">
   <meta property="og:image" content="https://raw.githubusercontent.com/Joserdlh/suyay-tour/main/img/Lima13F.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mejores tours en Lima: city tour, gastronómico y nocturno | Suyay Tour">
@@ -28,8 +28,8 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.suyaytour.com/index.html"},
-      {"@type":"ListItem","position":2,"name":"Tours","item":"https://www.suyaytour.com/tours.html"}
+      {"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.suyaytour.com/"},
+      {"@type":"ListItem","position":2,"name":"Tours","item":"https://www.suyaytour.com/tours"}
     ]
   }
   </script>
@@ -38,10 +38,10 @@
     "@context": "https://schema.org",
     "@type": "ItemList",
     "itemListElement": [
-      {"@type":"ListItem","position":1,"url":"https://www.suyaytour.com/tours/tour-lima-premium.html","name":"City Tour Lima Premium"},
-      {"@type":"ListItem","position":2,"url":"https://www.suyaytour.com/tours/tour-nocturno.html","name":"Lima Nocturna Premium"},
-      {"@type":"ListItem","position":3,"url":"https://www.suyaytour.com/tours/tour-gastronomico.html","name":"Tour Gastronómico"},
-      {"@type":"ListItem","position":4,"url":"https://www.suyaytour.com/tours/Traslados.html","name":"Traslados Privados Premium"}
+      {"@type":"ListItem","position":1,"url":"https://www.suyaytour.com/tours/tour-lima-premium","name":"City Tour Lima Premium"},
+      {"@type":"ListItem","position":2,"url":"https://www.suyaytour.com/tours/tour-nocturno","name":"Lima Nocturna Premium"},
+      {"@type":"ListItem","position":3,"url":"https://www.suyaytour.com/tours/tour-gastronomico","name":"Tour Gastronómico"},
+      {"@type":"ListItem","position":4,"url":"https://www.suyaytour.com/tours/Traslados","name":"Traslados Privados Premium"}
     ]
   }
   </script>
@@ -341,30 +341,34 @@
       footer { padding: 28px 16px 24px; }
       .footer-esnna { flex-direction: column; text-align: center; }
     }
-  </style>
+      .footer-operador { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 4px 0; }
+    .footer-operador img { display: block; width: 300px; max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+    .footer-operador a { font-size: 13px; }
+</style>
 </head>
 <body>
 <!-- HEADER -->
 <header id="header">
-  <a href="/index.html" class="logo">
+  <a href="/" class="logo">
     <span class="logo-suyay">SUYAY</span>
     <span class="logo-peru">Tour</span>
     <span class="logo-wakeup">Wake up in Peru</span>
   </a>
   <button class="menu-toggle" onclick="toggleMenu()">☰</button>
   <nav id="menu">
-    <a href="/tours.html" class="nav-link">Tours y Experiencias Gastronómicas</a>
-    <a href="/tours/Traslados.html" class="nav-link">Traslados</a>
-    <a href="/index.html#resenas" class="nav-link">Reseñas</a>
-    <a href="/index.html#contacta" class="nav-link cta">Contacta</a>
+    <a href="/tours" class="nav-link">Tours y Experiencias Gastronómicas</a>
+    <a href="/tours/Traslados" class="nav-link">Traslados</a>
+    <a href="/#resenas" class="nav-link">Reseñas</a>
+    <a href="/agencias" class="nav-link">Para agencias</a>
+    <a href="/#contacta" class="nav-link cta">Contacta</a>
     <div class="lang-switcher" id="lang-switcher">
       <button type="button" class="lang-current" onclick="toggleLangMenu(event)">
         <span class="lang-current-flag">🇵🇪</span>Español<span class="lang-chevron">▾</span>
       </button>
       <div class="lang-menu">
-        <a href="/tours.html" class="lang-option active"><span class="lang-option-flag">🇵🇪</span> Español</a>
-        <a href="/en/tours.html" class="lang-option"><span class="lang-option-flag">🇺🇸</span> English</a>
-        <a href="/pt/tours.html" class="lang-option"><span class="lang-option-flag">🇧🇷</span> Português</a>
+        <a href="/tours" class="lang-option active"><span class="lang-option-flag">🇵🇪</span> Español</a>
+        <a href="/en/tours" class="lang-option"><span class="lang-option-flag">🇺🇸</span> English</a>
+        <a href="/pt/tours" class="lang-option"><span class="lang-option-flag">🇧🇷</span> Português</a>
       </div>
     </div>
   </nav>
@@ -379,7 +383,7 @@
     <p>Diseñados para viajeros que quieren vivir Lima de verdad — con guías locales, sin prisas y con todo incluido.</p>
   </div>
   <div class="breadcrumb">
-    <a href="/index.html">Inicio</a>
+    <a href="/">Inicio</a>
     <span>›</span>
     <span>Tours</span>
   </div>
@@ -392,96 +396,96 @@
   </div>
   <div class="tours-grid">
     <!-- TOUR 1: City Tour Lima Premium -->
-    <a class="tour-card" href="/tours/tour-lima-premium.html">
+    <a class="tour-card" href="/tours/tour-lima-premium">
       <div class="tour-card-img">
         <img src="https://raw.githubusercontent.com/Joserdlh/suyay-tour/main/img/IMG_3086.jpeg" alt="City tour en Lima por el centro histórico y Barranco" loading="lazy" decoding="async">
         <div class="tour-card-img-overlay"></div>
         <span class="tour-badge">🌟 Más popular</span>
-        <span class="tour-price-tag">Desde $28</span>
+        <span class="tour-price-tag">Desde US$ 28</span>
       </div>
       <div class="tour-card-body">
         <div class="tour-card-meta">
-          <span>⏱ 4h 45min</span>
-          <span>🕗 8:15 AM</span>
+          <span>⏱ 4 h 15 min</span>
+          <span>🕗 8:30 a. m.</span>
           <span>👥 4–15</span>
         </div>
         <h3 class="tour-card-title">City Tour Lima Premium</h3>
-        <p class="tour-card-desc">Recorrido por el centro histórico UNESCO y el bohemio Barranco, con guía experto durante todo el trayecto.</p>
+        <p class="tour-card-desc">Malecón de Miraflores, Barranco, Plaza de Armas y catacumbas de San Francisco, con guía oficial y recojo en su hotel.</p>
         <ul class="tour-highlights">
           <li>Catacumbas de San Francisco (entrada incluida)</li>
-          <li>Casa de la Literatura Peruana</li>
-          <li>Convento de Santo Domingo</li>
-          <li>Recojo desde hotel o Airbnb</li>
+          <li>Malecón de Miraflores y Barranco</li>
+          <li>Plaza de Armas y centro histórico UNESCO</li>
+          <li>Recojo y retorno a su hotel o Airbnb</li>
         </ul>
         <div class="tour-card-footer">
           <div class="tour-price-box">
             <span class="desde">Desde</span>
-            <span class="amount">$28</span>
-            <span class="per"> / persona</span>
+            <span class="amount">US$ 28</span>
+            <span class="per"> por persona</span>
           </div>
           <span class="tour-cta-btn">Ver tour →</span>
         </div>
       </div>
     </a>
     <!-- TOUR 2: Experiencia Nocturna -->
-    <a class="tour-card" href="/tours/tour-nocturno.html">
+    <a class="tour-card" href="/tours/tour-nocturno">
       <div class="tour-card-img">
         <img src="https://raw.githubusercontent.com/Joserdlh/suyay-tour/main/img/aguas2.jpeg" alt="Tour nocturno en Lima al Circuito Mágico del Agua" loading="lazy" decoding="async">
         <div class="tour-card-img-overlay"></div>
         <span class="tour-badge">🌙 Nocturno</span>
-        <span class="tour-price-tag">Desde $33.20</span>
+        <span class="tour-price-tag">Desde US$ 31</span>
       </div>
       <div class="tour-card-body">
         <div class="tour-card-meta">
-          <span>⏱ 5h 30min</span>
-          <span>🕐 2:45 PM</span>
+          <span>⏱ 4 h 30 min – 5 h</span>
+          <span>🕒 3:30 p. m.</span>
           <span>👥 4–15</span>
         </div>
-        <h3 class="tour-card-title">Lima Nocturna Premium</h3>
-        <p class="tour-card-desc">Recorre el Centro Histórico de Lima, Patrimonio Mundial UNESCO, y cierra la tarde con el espectacular Circuito Mágico del Agua, poseedor de un Récord Guinness.</p>
+        <h3 class="tour-card-title">Lima Nocturna</h3>
+        <p class="tour-card-desc">Catacumbas de San Francisco, centro histórico y el show de luces, agua y música del Circuito Mágico del Agua.</p>
         <ul class="tour-highlights">
-          <li>Centro Histórico de Lima a pie</li>
-          <li>Entrada a las Catacumbas de San Francisco</li>
+          <li>Catacumbas de San Francisco (entrada incluida)</li>
+          <li>Caminata guiada por la Plaza Mayor</li>
           <li>Circuito Mágico del Agua (entrada incluida)</li>
-          <li>Todos los días, excepto viernes</li>
+          <li>Todos los días</li>
         </ul>
         <div class="tour-card-footer">
           <div class="tour-price-box">
             <span class="desde">Desde</span>
-            <span class="amount">$33.20</span>
-            <span class="per"> / persona</span>
+            <span class="amount">US$ 31</span>
+            <span class="per"> por persona</span>
           </div>
           <span class="tour-cta-btn">Ver tour →</span>
         </div>
       </div>
     </a>
     <!-- TOUR 3: Tour Gastronómico -->
-    <a class="tour-card" href="/tours/tour-gastronomico.html">
+    <a class="tour-card" href="/tours/tour-gastronomico">
       <div class="tour-card-img">
         <img src="https://raw.githubusercontent.com/Joserdlh/suyay-tour/main/img/Gas1.png" alt="Tour gastronómico en Lima con show de caballo de paso en Cieneguilla" loading="lazy" decoding="async">
         <div class="tour-card-img-overlay"></div>
-        <span class="tour-badge">🐎 Naturaleza</span>
-        <span class="tour-price-tag">Desde $90</span>
+        <span class="tour-badge">🍽️ Gastronomía</span>
+        <span class="tour-price-tag">Desde US$ 66</span>
       </div>
       <div class="tour-card-body">
         <div class="tour-card-meta">
-          <span>⏱ 6h 30min</span>
-          <span>🕘 8:45 AM</span>
-          <span>👥 4–15</span>
+          <span>⏱ 5 h 30 min</span>
+          <span>🕘 9:30 a. m. · viernes</span>
+          <span>👥 5–15</span>
         </div>
-        <h3 class="tour-card-title">Tour Gastronómico</h3>
-        <p class="tour-card-desc">Un oasis natural a minutos de Lima. Cocina peruana en vivo, granja interactiva, caminata por el valle del Lurín y un elegante show de Caballo Peruano de Paso y Marinera.</p>
+        <h3 class="tour-card-title">Sabores del Perú</h3>
+        <p class="tour-card-desc">Día de campo en Cieneguilla: cocina peruana en vivo, granja interactiva, marinera y caballo peruano de paso, con almuerzo incluido.</p>
         <ul class="tour-highlights">
-          <li>Granja interactiva y caminata guiada</li>
-          <li>Show de cocina en vivo + almuerzo incluido</li>
-          <li>Show cultural: caballo de paso y marinera</li>
-          <li>Experiencia fotográfica con caballos</li>
+          <li>Granja interactiva, colmena y huerto</li>
+          <li>Show de cocina en vivo y almuerzo incluido</li>
+          <li>Marinera y caballo peruano de paso</li>
+          <li>Solo viernes</li>
         </ul>
         <div class="tour-card-footer">
           <div class="tour-price-box">
             <span class="desde">Desde</span>
-            <span class="amount">$90</span>
-            <span class="per"> / persona</span>
+            <span class="amount">US$ 66</span>
+            <span class="per"> por persona</span>
           </div>
           <span class="tour-cta-btn">Ver tour →</span>
         </div>
@@ -491,16 +495,16 @@
 </section>
 <!-- FOOTER -->
 <footer>
-  <a href="/index.html" class="footer-logo">
+  <a href="/" class="footer-logo">
     <span class="logo-suyay" style="font-size:1em; text-shadow:none">SUYAY</span>
     <span class="logo-wakeup" style="text-shadow:none; color:rgba(255,255,255,0.25)">Wake up in Peru</span>
   </a>
   <p><strong>Suyay Tours E.I.R.L.</strong> · RUC 20609251639 · Calle Quiquijana 245, San Miguel, Lima, Perú</p>
   <p>Teléfono y WhatsApp: +51 925 585 680 · <a href="mailto:suyaytour@gmail.com">suyaytour@gmail.com</a></p>
   <p class="footer-legal-links">
-    <a href="/MINCETUR/terminos-y-condiciones.html#es">Términos y condiciones</a> ·
-    <a href="/MINCETUR/politica-de-privacidad.html#es">Política de privacidad</a> ·
-    <a href="/MINCETUR/libro-reclamaciones.html#es"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8520A" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1H6zm2 3h6v2H8V8zm0 4h6v2H8v-2zM20 6h1v16H8v-1h12V6z"/></svg> Libro de Reclamaciones</a>
+    <a href="/MINCETUR/terminos-y-condiciones#es">Términos y condiciones</a> ·
+    <a href="/MINCETUR/politica-de-privacidad#es">Política de privacidad</a> ·
+    <a href="/MINCETUR/libro-reclamaciones#es"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8520A" d="M4 3h11a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3zm2 2v13a1 1 0 0 0 1 1h9V6a1 1 0 0 0-1-1H6zm2 3h6v2H8V8zm0 4h6v2H8v-2zM20 6h1v16H8v-1h12V6z"/></svg> Libro de Reclamaciones</a>
   </p>
   <div class="footer-esnna">
     <div class="footer-esnna-afiche">
@@ -510,6 +514,11 @@
     </div>
     <p>Suyay Tours rechaza toda forma de explotación sexual de niñas, niños y adolescentes. En el Perú, la explotación sexual de menores de edad y tener relaciones sexuales con menores de edad son delitos sancionados con pena privativa de la libertad. Hemos suscrito el Código de Conducta contra la ESNNA en el Ámbito del Turismo.</p>
   </div>
+  <div class="footer-operador">
+    <img src="/img/distintivo-agencia-viajes-registrada.png" alt="Distintivo oficial del MINCETUR: Agencia de Viajes y Turismo Registrada" width="300" height="128" loading="lazy">
+    <a href="/MINCETUR/constancia-operador-turismo-D000495-2026.pdf" target="_blank" rel="noopener">Operador de Turismo inscrito – Constancia N.° D000495-2026-MML-GDE-ST</a>
+  </div>
+  <p><a href="/agencias">Para agencias de viaje</a></p>
   <p class="footer-copy">&copy; 2026 Suyay Tours E.I.R.L. Todos los derechos reservados.</p>
 </footer>
 <!-- LLAMA -->
